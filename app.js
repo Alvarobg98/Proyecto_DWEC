@@ -29,7 +29,7 @@
         const info = document.createElement("div");
         info.classList.add("producto-info");
         info.innerHTML = `
-          <span><strong>${producto.nombre}</strong></span>
+          <span><strong>${producto.nombre + ":"}</strong></span>
           <span>${producto.precio} €</span>
           <span>Categoría: ${producto.categoria}</span>
         `;
@@ -100,7 +100,7 @@
         errores.push("Todos los campos son obligatorios.");
       }
 
-      // 8. Email con formato válido (validación sencilla)
+      // 8. Email con formato válido
       const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (email && !regexEmail.test(email)) {
         errores.push("El email no tiene un formato válido.");
@@ -120,7 +120,7 @@
         });
         mensajesErrores.appendChild(ul);
       } else {
-        mensajeExito.textContent = "Formulario válido. (Simulación de compra realizada)";
+        mensajeExito.textContent = "Formulario válido";
         formCompra.reset();
       }
     });
